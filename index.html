@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENNA · Estrategia de Marca</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --sage: #8A9E8C;
+    --deep: #1C2B1E;
+    --warm: #C4A882;
+    --mist: #E8EDE9;
+    --accent: #6B8F6E;
+    --text: #2C3A2E;
+    --light-text: #7A8C7C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(138, 158, 140, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--deep);
+  }
+
+  .nav-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-text);
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 8rem 3rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* COVER */
+  #cover {
+    background: var(--deep);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    opacity: 1;
+    transform: none;
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(138,158,140,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(196,168,130,0.12) 0%, transparent 60%);
+  }
+
+  .cover-inner {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .cover-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .cover-tagline {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .cover-tagline span {
+    color: var(--sage);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--sage), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+  }
+
+  /* LABEL */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  /* HEADINGS */
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--text);
+    max-width: 620px;
+  }
+
+  p + p { margin-top: 1rem; }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--warm);
+    margin: 1.5rem 0;
+  }
+
+  /* DARK SECTION */
+  .dark-section {
+    background: var(--deep);
+  }
+
+  .dark-section h2 { color: var(--cream); }
+  .dark-section h2 em { color: var(--warm); }
+  .dark-section p { color: rgba(245,240,232,0.7); }
+  .dark-section .section-label { color: var(--sage); }
+  .dark-section .divider { background: var(--warm); }
+  .dark-section h3 { color: var(--cream); }
+
+  /* SAGE SECTION */
+  .sage-section {
+    background: var(--mist);
+  }
+
+  /* DIAGNOSIS BLOCK */
+  .diagnosis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    margin-top: 2.5rem;
+    background: rgba(138,158,140,0.2);
+    border: 1px solid rgba(138,158,140,0.2);
+  }
+
+  .diag-cell {
+    background: var(--deep);
+    padding: 2rem;
+  }
+
+  .diag-cell.light {
+    background: rgba(245,240,232,0.04);
+  }
+
+  .diag-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.8rem;
+  }
+
+  .diag-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  /* CONCEPT HERO */
+  .concept-hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    border: 1px solid rgba(138,158,140,0.3);
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(138,158,140,0.08) 0%, transparent 70%);
+  }
+
+  .concept-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.2;
+    position: relative;
+  }
+
+  .concept-sub {
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--light-text);
+    position: relative;
+  }
+
+  /* STORYTELLING CARDS */
+  .story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 2.5rem;
+    border: 1px solid rgba(138,158,140,0.25);
+  }
+
+  .story-item {
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid rgba(138,158,140,0.15);
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .story-item:last-child { border-bottom: none; }
+
+  .story-item:hover {
+    background: rgba(138,158,140,0.06);
+  }
+
+  .story-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--sage);
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+
+  .story-anchor {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-top: 0.8rem;
+    display: block;
+  }
+
+  /* PILLARS */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    margin-top: 2.5rem;
+    background: rgba(28,43,30,0.1);
+  }
+
+  .pillar-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .pillar-card:hover {
+    background: var(--mist);
+  }
+
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--sage);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+  }
+
+  .pillar-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(138,158,140,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .pillar-name {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .pillar-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--light-text);
+    max-width: 100%;
+  }
+
+  .pillar-example {
+    margin-top: 1.2rem;
+    padding: 0.8rem 1rem;
+    background: rgba(138,158,140,0.08);
+    border-left: 2px solid var(--sage);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .pillar-psych {
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+    text-transform: uppercase;
+  }
+
+  /* FUNNEL */
+  .funnel {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .funnel-step {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    align-items: start;
+  }
+
+  .funnel-step:last-child { border-bottom: none; }
+
+  .funnel-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.3rem;
+  }
+
+  .funnel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .funnel-connector {
+    width: 1px;
+    flex: 1;
+    min-height: 2rem;
+    background: linear-gradient(to bottom, var(--sage), transparent);
+    margin-top: 4px;
+  }
+
+  .funnel-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.4rem;
+  }
+
+  .funnel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .funnel-text {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+    max-width: 100%;
+  }
+
+  /* MESSAGES */
+  .messages-stack {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(138,158,140,0.2);
+  }
+
+  .msg-row {
+    background: var(--cream);
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .msg-layer {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    padding-top: 0.2rem;
+  }
+
+  .msg-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  /* FLOW */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .flow-item {
+    background: rgba(138,158,140,0.12);
+    border: 1px solid rgba(138,158,140,0.3);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.82rem;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .flow-arrow {
+    color: var(--sage);
+    font-size: 1rem;
+  }
+
+  /* CLOSING */
+  #closing {
+    background: var(--deep);
+    text-align: center;
+    align-items: center;
+  }
+
+  .closing-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .closing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .closing-title em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .closing-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  .closing-text {
+    font-size: 0.92rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.8;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 7rem 1.5rem 4rem; }
+    .diagnosis-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .msg-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    .story-item { grid-template-columns: 2rem 1fr; gap: 1rem; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZENNA</div>
+  <div class="nav-sub">Estrategia de Marca · 2026</div>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Propuesta estratégica de comunicación</div>
+    <div class="cover-title">ZEN<em>NA</em></div>
+    <div class="cover-tagline">Salud <span>·</span> Bienestar <span>·</span> Autoconocimiento</div>
+  </div>
+  <div class="scroll-hint">
+    <span>Continuar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- 01 · DIAGNÓSTICO -->
+<section id="diagnostico" class="dark-section">
+  <div class="section-inner">
+    <div class="section-label">01 · Punto de partida</div>
+    <h2>El problema que hay que <em>resolver primero</em></h2>
+    <div class="divider"></div>
+    <p>La medicina funcional es invisible para la mayoría de personas porque suena a algo entre científico y alternativo. El primer trabajo de ZENNA no es vender consultas — es <strong style="color:var(--cream)">traducir un paradigma.</strong></p>
+    <p>El público no sabe que tiene un problema que tú puedes resolver, porque no conoce otra forma de ver la salud. <strong style="color:var(--warm)">Quien educa primero, lidera.</strong></p>
+
+    <div class="diagnosis-grid">
+      <div class="diag-cell">
+        <div class="diag-label">La oportunidad</div>
+        <div class="diag-text">El Dr. Carlos Jaramillo ya educó al mercado nacional. El público sabe que existe otra medicina — pero no tiene a quién acudir localmente en el Eje Cafetero.</div>
+      </div>
+      <div class="diag-cell light">
+        <div class="diag-label">La ventana</div>
+        <div class="diag-text">El mercado de salud funcional en ciudades intermedias de Colombia está en una ventana de oportunidad de 3 a 5 años antes de saturarse.</div>
+      </div>
+      <div class="diag-cell light">
+        <div class="diag-label">La escasez</div>
+        <div class="diag-text">Una de las pocas médicas funcionales en Pereira y el Eje Cafetero. Eso no es un dato curricular — es el corazón de la historia.</div>
+      </div>
+      <div class="diag-cell">
+        <div class="diag-label">El trabajo</div>
+        <div class="diag-text">No convencer de que la medicina funcional existe. Convencer de que <em>ella</em> es la persona indicada, aquí, ahora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · CONCEPTO -->
+<section id="concepto" class="sage-section">
+  <div class="section-inner">
+    <div class="section-label">02 · Concepto central</div>
+    <h2>Una frase que lo <em>contiene todo</em></h2>
+    <div class="divider"></div>
+    <p>No un eslogan publicitario. Una promesa que resume la filosofía, conecta con el nombre ZENNA y le habla directamente al corazón del paciente.</p>
+
+    <div class="concept-hero">
+      <div class="concept-quote">"Volver a la raíz. Volver a ti."</div>
+      <div class="concept-sub">Concepto de marca · ZENNA</div>
+    </div>
+
+    <p>Este concepto conecta con lo que la doctora quiere transformar en sus pacientes — la creencia de que la salud viene de afuera — y lo devuelve al origen: <strong>los hábitos, el cuerpo, el autoconocimiento.</strong></p>
+    <p>No suena a clínica. Suena a un camino. Y eso es exactamente lo que ZENNA ofrece.</p>
+  </div>
+</section>
+
+<!-- 03 · STORYTELLING -->
+<section id="storytelling">
+  <div class="section-inner">
+    <div class="section-label">03 · Arcos de storytelling</div>
+    <h2>Cinco historias que <em>construyen la marca</em></h2>
+    <div class="divider"></div>
+    <p>No se trata de publicar contenido — se trata de contar una historia coherente que lleve al paciente desde la duda hasta la confianza. Cada arco activa una emoción distinta.</p>
+
+    <div class="story-list">
+      <div class="story-item">
+        <div class="story-num">01</div>
+        <div>
+          <h3>"Mis exámenes salían bien. Yo no me sentía bien."</h3>
+          <p style="font-size:0.88rem; color:var(--light-text);">Habla al paciente que vive en la zona gris: no está enfermo según la medicina convencional, pero su cuerpo le está hablando. Cansancio, hormonas, sueño, peso. Este arco abre la puerta.</p>
+          <span class="story-anchor">Frase ancla: "Normal no es lo mismo que bien."</span>
+        </div>
+      </div>
+      <div class="story-item">
+        <div class="story-num">02</div>
+        <div>
+          <h3>"La consulta que nadie te había dado."</h3>
+          <p style="font-size:0.88rem; color:var(--light-text);">Muestra el proceso diferencial. Cómo es una consulta con ZENNA: el tiempo, las preguntas, la mirada integral. El contraste con lo conocido genera recordación poderosa.</p>
+          <span class="story-anchor">Frase ancla: "Tu consulta no empieza con un examen. Empieza con una conversación."</span>
+        </div>
+      </div>
+      <div class="story-item">
+        <div class="story-num">03</div>
+        <div>
+          <h3>"Pionera en el Eje Cafetero — y eligió quedarse."</h3>
+          <p style="font-size:0.88rem; color:var(--light-text);">Una de las pocas médicas funcionales en Pereira. Activar el orgullo regional y el sentido de pertenencia genera confianza antes de la primera consulta.</p>
+          <span class="story-anchor">Frase ancla: "Formada para esto. Aquí, para ti."</span>
+        </div>
+      </div>
+      <div class="story-item">
+        <div class="story-num">04</div>
+        <div>
+          <h3>"La salud no se apaga — se construye."</h3>
+          <p style="font-size:0.88rem; color:var(--light-text);">La medicina no es para cuando ya estás enfermo. Este arco habla al público de 35–50 años que empieza a notar los cambios hormonales y metabólicos. La prevención como acto de amor propio.</p>
+          <span class="story-anchor">Frase ancla: "No esperes a estar mal para aprender a estar bien."</span>
+        </div>
+      </div>
+      <div class="story-item">
+        <div class="story-num">05</div>
+        <div>
+          <h3>"ZENNA no es solo una consulta — es lo que aprendes en ella."</h3>
+          <p style="font-size:0.88rem; color:var(--light-text);">El paciente no recibe un diagnóstico — aprende sobre su propio cuerpo. Este arco construye comunidad y posiciona los talleres que vienen, convirtiendo ZENNA en movimiento.</p>
+          <span class="story-anchor">Frase ancla: "Salud, bienestar y autoconocimiento. No como destino — como práctica."</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · PILARES -->
+<section id="pilares" class="sage-section">
+  <div class="section-inner">
+    <div class="section-label">04 · Pilares de comunicación</div>
+    <h2>Cuatro pilares. <em>Una sola dirección.</em></h2>
+    <div class="divider"></div>
+    <p>Cada pilar cumple una función estratégica específica. Juntos construyen el camino desde que alguien te descubre hasta que se convierte en paciente y embajador de ZENNA.</p>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-name">Pilar · Educación</div>
+        <div class="pillar-hook">"Enséñame algo que no sabía sobre mi cuerpo."</div>
+        <p class="pillar-desc">Conceptos de medicina funcional en lenguaje cotidiano. Síntomas que la gente normaliza y no debería. Cómo funcionan las hormonas, el intestino, el sueño. El pilar que construye audiencia.</p>
+        <div class="pillar-example">"¿Por qué engordas aunque comas poco? No es fuerza de voluntad. Es cortisol."</div>
+        <div class="pillar-psych">Psicología activa: autoridad + gratitud = confianza</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-name">Pilar · Autoridad Cercana</div>
+        <div class="pillar-hook">"Es experta — y también es humana."</div>
+        <p class="pillar-desc">Su formación y trayectoria, contadas con historia. Su proceso personal. Por qué eligió esta medicina. Su vida en Pereira. La coherencia entre lo que receta y lo que vive.</p>
+        <div class="pillar-example">"La primera vez que un paciente me dijo 'por fin alguien me entiende' — entendí por qué elegí esta especialidad."</div>
+        <div class="pillar-psych">Psicología activa: vulnerabilidad estratégica = oxitocina = confianza</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-name">Pilar · Transformación</div>
+        <div class="pillar-hook">"Así cambia la vida de mis pacientes."</div>
+        <p class="pillar-desc">Casos reales anonimizados. Testimonios. El antes y después no del cuerpo — sino de la calidad de vida. Este es el pilar de conversión. El puente entre seguir y agendar.</p>
+        <div class="pillar-example">"Llevaba 3 años con cansancio crónico. Me dijeron que era estrés. ZENNA encontró la raíz en la primera consulta."</div>
+        <div class="pillar-psych">Psicología activa: prueba social = instinto de imitación = decisión</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">04</div>
+        <div class="pillar-name">Pilar · Comunidad</div>
+        <div class="pillar-hook">"Esto es más grande que una consulta."</div>
+        <p class="pillar-desc">El estilo de vida funcional como práctica cotidiana. Invitaciones a talleres. La salud como decisión colectiva. Este pilar convierte pacientes en embajadores y prepara el terreno para los espacios grupales.</p>
+        <div class="pillar-example">"¿Qué hábito cambiaste este año que transformó cómo te sientes?"</div>
+        <div class="pillar-psych">Psicología activa: pertenencia = identidad compartida = voz a voz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · MENSAJES -->
+<section id="mensajes">
+  <div class="section-inner">
+    <div class="section-label">05 · Primera línea de comunicación</div>
+    <h2>Los mensajes, <em>capa por capa.</em></h2>
+    <div class="divider"></div>
+    <p>La comunicación no es un solo mensaje — es una conversación en etapas. Cada capa lleva al paciente un paso más cerca. El orden importa.</p>
+
+    <div class="messages-stack">
+      <div class="msg-row">
+        <div class="msg-layer">Despertar</div>
+        <div class="msg-text">"Existe una medicina que no empieza en el síntoma. Empieza en ti."</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-layer">Reconocimiento</div>
+        <div class="msg-text">"Si llevas tiempo sintiéndote 'más o menos' y tus exámenes dicen que estás bien — tu cuerpo te está hablando."</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-layer">Autoridad</div>
+        <div class="msg-text">"Médica funcional. Una de las pocas en el Eje Cafetero. Una consulta que te trata como lo que eres: un ser humano completo."</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-layer">Diferenciador</div>
+        <div class="msg-text">"No solo un tratamiento. Un mapa de tu propio cuerpo."</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-layer">Acción</div>
+        <div class="msg-text">"Agenda tu consulta. Es el primer paso para volver a ti."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · FLUJO -->
+<section id="flujo" class="dark-section">
+  <div class="section-inner">
+    <div class="section-label">06 · Flujo estratégico Colombia</div>
+    <h2>Cómo funciona el camino <em>en la práctica</em></h2>
+    <div class="divider"></div>
+    <p>En Colombia — especialmente en Pereira y ciudades intermedias — la decisión de agendar no ocurre en Instagram. Ocurre en una conversación de WhatsApp. Toda la estrategia lleva a ese punto.</p>
+
+    <div class="flow-row">
+      <div class="flow-item">Contenido educa o emociona</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">CTA suave</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">WhatsApp</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">Conversación</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">Consulta agendada</div>
+    </div>
+
+    <div class="divider" style="margin-top:3rem"></div>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-line"><div class="funnel-dot"></div><div class="funnel-connector"></div></div>
+        <div>
+          <div class="funnel-label">Primeros 60 días</div>
+          <div class="funnel-title">Educación + Autoridad Cercana</div>
+          <p class="funnel-text">La audiencia está en formación. El foco es generar confianza antes de pedir la cita. Contenido en video directo a cámara — sin producción exagerada. La autenticidad es el activo más poderoso.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-line"><div class="funnel-dot"></div><div class="funnel-connector"></div></div>
+        <div>
+          <div class="funnel-label">Mes 3 en adelante</div>
+          <div class="funnel-title">Transformación + Comunidad</div>
+          <p class="funnel-text">Con audiencia activa, los testimonios y casos tienen tracción real. Se lanzan los primeros talleres o charlas, que convierten seguidores en comunidad y pacientes en embajadores.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-line"><div class="funnel-dot"></div></div>
+        <div>
+          <div class="funnel-label">Año 1</div>
+          <div class="funnel-title">ZENNA como referente regional</div>
+          <p class="funnel-text">La consulta 1:1 fortalecida, talleres corriendo, y una comunidad que se autoalimenta. ZENNA deja de ser un consultorio — se convierte en el movimiento de salud consciente del Eje Cafetero.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · TONO -->
+<section id="tono">
+  <div class="section-inner">
+    <div class="section-label">07 · Tono de voz y personalidad</div>
+    <h2>Cómo suena <em>ZENNA</em></h2>
+    <div class="divider"></div>
+    <p>El tono es el alma de la marca. Mal ejecutado, todo lo demás falla. ZENNA tiene un punto de equilibrio muy específico que la diferencia de todos sus referentes.</p>
+
+    <div class="diagnosis-grid" style="margin-top:2.5rem; background: rgba(138,158,140,0.15)">
+      <div class="diag-cell" style="background:var(--deep)">
+        <div class="diag-label">ZENNA es</div>
+        <div class="diag-text" style="line-height:1.9">
+          Cálida pero rigurosa<br>
+          Pedagógica sin ser condescendiente<br>
+          Auténtica sin ser informal<br>
+          Segura sin ser arrogante<br>
+          Local sin ser provinciana
+        </div>
+      </div>
+      <div class="diag-cell" style="background: rgba(245,240,232,0.04)">
+        <div class="diag-label">ZENNA no es</div>
+        <div class="diag-text" style="line-height:1.9; color: rgba(245,240,232,0.5)">
+          Clínica ni fría<br>
+          Wellness superficial o motivacional<br>
+          Alarmista ni dramática<br>
+          Bogotá-céntrica<br>
+          Producción exagerada que pierde autenticidad
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem; padding:2rem; border:1px solid rgba(138,158,140,0.25)">
+      <div class="section-label" style="margin-bottom:0.8rem">Referentes que admira — y cómo los supera</div>
+      <p style="font-size:0.9rem;">Dr. Carlos Jaramillo, Dra. Pilar Restrepo, Nathali Marcus, Cristina Lima. Todos comunican con autoridad + cercanía + educación. <strong>ZENNA puede tener ese mismo perfil — pero con identidad regional propia que ninguno de ellos tiene en el Eje Cafetero.</strong> Esa es la ventaja que no se puede copiar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="closing">
+  <div class="closing-inner">
+    <div class="closing-sub">El camino empieza aquí</div>
+    <div class="closing-title">Volver a la raíz.<br><em>Volver a ti.</em></div>
+    <div class="divider" style="margin:1.5rem auto; background:var(--warm)"></div>
+    <p class="closing-text">Esta estrategia no es un manual de publicaciones. Es una brújula. Cada decisión de comunicación — qué decir, cómo decirlo, dónde, cuándo — debe pasar por una sola pregunta: ¿esto lleva a alguien un paso más cerca de volver a sí mismo?</p>
+    <p class="closing-text" style="margin-top:1rem">Si la respuesta es sí, es contenido de ZENNA.</p>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section:not(#cover)').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
